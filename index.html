@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aesthetic Weather Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#89f7fe,#66a6ff);
+    position:relative;
+}
+
+/* Animated Background */
+
+.sky{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.cloud{
+    position:absolute;
+    opacity:0.25;
+    animation:moveClouds linear infinite;
+}
+
+.cloud1{
+    width:220px;
+    top:8%;
+    left:-250px;
+    animation-duration:35s;
+}
+
+.cloud2{
+    width:180px;
+    top:50%;
+    left:-300px;
+    animation-duration:45s;
+}
+
+.cloud3{
+    width:250px;
+    top:75%;
+    left:-280px;
+    animation-duration:50s;
+}
+
+@keyframes moveClouds{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(140vw);
+    }
+}
+
+/* Floating circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+    width:120px;
+    height:120px;
+    top:15%;
+    left:8%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    bottom:10%;
+    right:10%;
+}
+
+.circle3{
+    width:80px;
+    height:80px;
+    bottom:20%;
+    left:15%;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* Main Card */
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:35px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(18px);
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.15),
+    inset 0 0 15px rgba(255,255,255,0.2);
+
+    text-align:center;
+    color:white;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.title{
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    font-size:14px;
+    opacity:0.9;
+    margin-bottom:25px;
+}
+
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:15px;
+    border-radius:18px;
+    font-size:15px;
+    background:rgba(255,255,255,0.9);
+}
+
+.search-box button{
+    border:none;
+    padding:15px 18px;
+    border-radius:18px;
+    background:white;
+    color:#2196f3;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    transform:scale(1.08);
+}
+
+/* Weather */
+
+.weather-icon{
+    width:140px;
+    margin:auto;
+    animation:floatIcon 3s infinite ease-in-out;
+}
+
+@keyframes floatIcon{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+
+.temp{
+    font-size:68px;
+    font-weight:700;
+    margin-top:10px;
+}
+
+.city{
+    font-size:34px;
+    font-weight:600;
+    margin-top:10px;
+}
+
+.description{
+    margin-top:8px;
+    font-size:18px;
+    opacity:0.95;
+    text-transform:capitalize;
+}
+
+/* Details */
+
+.details{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.card{
+    background:rgba(255,255,255,0.18);
+    padding:20px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    font-size:17px;
+}
+
+.card p{
+    margin-top:10px;
+    font-size:24px;
+    font-weight:600;
+}
+
+/* Error */
+
+#error{
+    margin-top:18px;
+    color:#fff176;
+    font-weight:500;
+}
+
+/* Mobile */
+
+@media(max-width:500px){
+
+    .container{
+        padding:25px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+
+    .temp{
+        font-size:55px;
+    }
+
+    .city{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+
+    <img class="cloud cloud1"
+    src="https://cdn-icons-png.flaticon.com/512/414/414927.png">
+
+    <img class="cloud cloud2"
+    src="https://cdn-icons-png.flaticon.com/512/414/414927.png">
+
+    <img class="cloud cloud3"
+    src="https://cdn-icons-png.flaticon.com/512/414/414927.png">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+</div>
+
+<div class="container">
+
+    <div class="title">☁ Weather</div>
+
+    <div class="subtitle">
+        Real-time weather dashboard ✨
+    </div>
+
+    <div class="search-box">
+
+        <input
+        type="text"
+        id="cityInput"
+        placeholder="Search city...">
+
+        <button onclick="getWeather()">
+            Search
+        </button>
+
+    </div>
+
+    <img
+    id="weatherIcon"
+    class="weather-icon"
+    src="https://cdn-icons-png.flaticon.com/512/869/869869.png">
+
+    <div class="temp" id="temperature">
+        --
+    </div>
+
+    <div class="city" id="cityName">
+        Search a City
+    </div>
+
+    <div class="description" id="description">
+        Live weather updates
+    </div>
+
+    <div class="details">
+
+        <div class="card">
+
+            <h3>💧 Humidity</h3>
+
+            <p id="humidity">
+                --
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🌬 Wind</h3>
+
+            <p id="wind">
+                --
+            </p>
+
+        </div>
+
+    </div>
+
+    <div id="error"></div>
+
+</div>
+
+<script>
+
+async function getWeather(){
+
+    const city =
+    document.getElementById("cityInput").value;
+
+    const error =
+    document.getElementById("error");
+
+    error.innerText = "";
+
+    if(city === ""){
+
+        error.innerText =
+        "Please enter a city name";
+
+        return;
+    }
+
+    const url =
+    `https://wttr.in/${city}?format=j1`;
+
+    try{
+
+        const response =
+        await fetch(url);
+
+        if(!response.ok){
+
+            throw new Error("City not found");
+        }
+
+        const data =
+        await response.json();
+
+        const current =
+        data.current_condition[0];
+
+        document.getElementById("temperature")
+        .innerText =
+        current.temp_C + "°C";
+
+        document.getElementById("cityName")
+        .innerText =
+        city;
+
+        document.getElementById("description")
+        .innerText =
+        current.weatherDesc[0].value;
+
+        document.getElementById("humidity")
+        .innerText =
+        current.humidity + "%";
+
+        document.getElementById("wind")
+        .innerText =
+        current.windspeedKmph + " km/h";
+
+        const condition =
+        current.weatherDesc[0].value.toLowerCase();
+
+        const icon =
+        document.getElementById("weatherIcon");
+
+        if(condition.includes("sun")){
+
+            icon.src =
+            "https://cdn-icons-png.flaticon.com/512/869/869869.png";
+        }
+
+        else if(condition.includes("cloud")){
+
+            icon.src =
+            "https://cdn-icons-png.flaticon.com/512/414/414927.png";
+        }
+
+        else if(condition.includes("rain")){
+
+            icon.src =
+            "https://cdn-icons-png.flaticon.com/512/1163/1163657.png";
+        }
+
+        else{
+
+            icon.src =
+            "https://cdn-icons-png.flaticon.com/512/1779/1779940.png";
+        }
+
+    }
+
+    catch(err){
+
+        error.innerText =
+        "Unable to fetch weather";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
